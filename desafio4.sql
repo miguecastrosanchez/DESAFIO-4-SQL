@@ -59,6 +59,8 @@ VALUES
   
 
     --VERFIFICANDO
+DROP TABLE peliculas CASCADE;
+DROP TABLE tags CASCADE;
 DROP TABLE peliculas_tags;
 
 SELECT * FROM peliculas_tags;
@@ -66,8 +68,8 @@ SELECT * FROM peliculas_tags;
 --CONSULTA DE CANTIDAD DE TAGS QUE TIENE CADA PELICULA.
 SELECT peliculas.nombre,
 COUNT(peliculas_tags.tag_id) AS cantidad_tags
-FROM peliculas
 
+FROM peliculas
 LEFT JOIN peliculas_tags
 ON peliculas.id = peliculas_tags.pelicula_id
 GROUP BY peliculas.id, peliculas.nombre
@@ -82,6 +84,8 @@ CREATE TABLE usuarios (
     nombre VARCHAR(100),
     edad INTEGER
 );
+
+DROP TABLE usuarios CASCADE;
 
 --CREAMOS TABLA DE PREGUTAS
 CREATE TABLE preguntas (
@@ -203,8 +207,11 @@ SELECT * FROM preguntas;
 SELECT * FROM respuestas;
 
 --CONSULTA 9: CREAR LA RESTRICCION DE QUE NO SE PUEDAN INGRESAR USUSARIOS MENOS DE 18 AÑOS.
+DELETE FROM usuarios
+WHERE id = 5;
+
 ALTER TABLE usuarios
-ADD CONSTRAINT edad_minima 
+ADD CONSTRAINT edadminima 
 CHECK (edad >= 18);
 
 INSERT INTO usuarios (nombre, edad)
@@ -237,3 +244,7 @@ where id = 5;
 SELECT * FROM usuarios;
 ALTER TABLE usuarios
 DROP COLUMN email;
+
+drop table usuarios cascade;
+drop table preguntas cascade;
+drop table respuestas cascade;
